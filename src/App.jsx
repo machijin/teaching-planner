@@ -180,7 +180,7 @@ function AppShell({ session }) {
         {tab === "demand" && (
           <div>
             <PageHead title="Student Demand Heatmap" desc="Select an intensity level, then paint across the weekly grid." />
-            <DemandHeatmap demand={demand} setDemand={setDemand} onError={handleError} />
+            <DemandHeatmap demand={demand} setDemand={setDemand} settings={settings} onError={handleError} />
           </div>
         )}
         {tab === "teachers" && (

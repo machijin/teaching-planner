@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { DAYS, SLOTS_10, DL, C, F, FM } from "../lib/constants";
+import { DAYS, SLOTS_10, DL, getDL, C, F, FM } from "../lib/constants";
 import { headerCell, timeCell } from "./UI";
 import * as data from "../lib/data";
 
-export default function DemandHeatmap({ demand, setDemand, onError }) {
+export default function DemandHeatmap({ demand, setDemand, settings, onError }) {
   const [sel, setSel] = useState(3);
   const [painting, setPainting] = useState(false);
 
@@ -57,7 +57,7 @@ export default function DemandHeatmap({ demand, setDemand, onError }) {
   return (
     <div>
       <div style={{ display: "flex", alignItems: "center", gap: 0, marginBottom: 12, background: C.surface, border: `1px solid ${C.border}`, overflow: "hidden" }}>
-        {DL.map(l => {
+        {getDL(settings).map(l => {
           const act = sel === l.v;
           return (
             <button key={l.v} onClick={() => setSel(l.v)} style={{
@@ -91,7 +91,7 @@ export default function DemandHeatmap({ demand, setDemand, onError }) {
                 const v = demand[k(day, slot)] || 0;
                 return (
                   <div key={`${day}-${slot}`} style={{
-                    height: 13, background: DL[v]?.color || "transparent",
+                    height: 13, background: getDL(settings)[v]?.color || "transparent",
                     borderRight: `1px solid ${C.borderLight}`,
                     borderTop: slot.endsWith(":00") ? `1px solid ${C.border}` : `1px solid #f5f5f2`,
                     cursor: "crosshair", transition: "background 0.04s",

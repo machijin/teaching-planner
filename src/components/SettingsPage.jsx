@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import { C, F, FM, INTENSITY_LABELS, DL } from "../lib/constants";
+import { C, F, FM, INTENSITY_LABELS, DL, DL_DEFAULT } from "../lib/constants";
+import DemandLevelsEditor from "./DemandLevelsEditor";
 import { fLabel, fInput } from "./UI";
 import { expandSeasons, weekOfYear } from "../lib/metrics";
 import * as data from "../lib/data";
 
 const DEFAULT_SETTINGS = {
   jpPreferenceRate: 0.7,
+  demandLevels: DL_DEFAULT,
   intensityMap: [0, 1, 2, 3, 5, 8],
   businessHours: { start: 8, end: 21 },
   targets: { coverage: 0.95, singleRedundancy: 0.80, dualRedundancy: 0.60, jpCoverage: 0.90 },
@@ -79,6 +81,13 @@ export default function SettingsPage({ settings, setSettings, onError }) {
             </div>
           ))}
         </div>
+      </SBlock>
+
+      <SBlock
+        title="Demand level definitions"
+        desc="Customize the name and color of each demand intensity level. Changes apply immediately across all heatmaps."
+      >
+        <DemandLevelsEditor settings={settings} update={update} />
       </SBlock>
 
       <SBlock title="Operating window" desc="Hours of the day included in coverage and redundancy calculations.">
