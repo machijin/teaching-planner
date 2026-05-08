@@ -1,0 +1,13 @@
+/* Global scale for accessibility — makes all text and UI elements larger.
+   Adjust the zoom value here to change the overall size:
+     1.0  = original size
+     1.2  = 20% larger (current setting)
+     1.3  = 30% larger
+*/
+html {
+  zoom: 1.2;
+}
+
+* {
+  box-sizing: border-box;
+}
